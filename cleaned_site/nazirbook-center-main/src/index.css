@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Nazir Book Center — Editorial bookstore design system
+   Palette: cream/beige paper, deep navy ink, warm brown, soft gold.
+   All colors HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 40 38% 96%;          /* warm cream paper */
+    --foreground: 222 45% 14%;         /* deep navy ink */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 45% 14%;
+
+    --popover: 40 38% 97%;
+    --popover-foreground: 222 45% 14%;
+
+    --primary: 222 55% 18%;            /* dark navy */
+    --primary-foreground: 40 38% 96%;
+
+    --secondary: 32 35% 88%;           /* soft beige */
+    --secondary-foreground: 222 55% 18%;
+
+    --muted: 36 25% 92%;
+    --muted-foreground: 25 15% 38%;
+
+    --accent: 25 45% 35%;              /* warm brown */
+    --accent-foreground: 40 38% 96%;
+
+    --gold: 38 65% 52%;                /* warm gold accent */
+    --gold-foreground: 222 55% 18%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 40 38% 96%;
+
+    --border: 32 25% 84%;
+    --input: 32 25% 84%;
+    --ring: 222 55% 25%;
+
+    --radius: 0.75rem;
+
+    /* Brand gradients & shadows */
+    --gradient-hero: linear-gradient(135deg, hsl(222 55% 14% / 0.92) 0%, hsl(222 55% 18% / 0.75) 50%, hsl(25 45% 25% / 0.7) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(40 50% 95%) 0%, hsl(32 40% 88%) 100%);
+    --gradient-ink: linear-gradient(135deg, hsl(222 55% 18%) 0%, hsl(25 45% 25%) 100%);
+
+    --shadow-soft: 0 4px 20px -4px hsl(222 55% 18% / 0.08);
+    --shadow-elegant: 0 20px 50px -20px hsl(222 55% 18% / 0.25);
+    --shadow-warm: 0 12px 40px -12px hsl(25 45% 25% / 0.3);
+
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 40 38% 96%;
+    --sidebar-foreground: 222 45% 14%;
+    --sidebar-primary: 222 55% 18%;
+    --sidebar-primary-foreground: 40 38% 96%;
+    --sidebar-accent: 32 35% 88%;
+    --sidebar-accent-foreground: 222 55% 18%;
+    --sidebar-border: 32 25% 84%;
+    --sidebar-ring: 222 55% 25%;
+  }
+
+  .dark {
+    --background: 222 45% 8%;
+    --foreground: 40 38% 94%;
+    --card: 222 45% 11%;
+    --card-foreground: 40 38% 94%;
+    --popover: 222 45% 11%;
+    --popover-foreground: 40 38% 94%;
+    --primary: 40 38% 94%;
+    --primary-foreground: 222 55% 14%;
+    --secondary: 222 30% 18%;
+    --secondary-foreground: 40 38% 94%;
+    --muted: 222 30% 18%;
+    --muted-foreground: 40 15% 70%;
+    --accent: 38 65% 52%;
+    --accent-foreground: 222 55% 14%;
+    --gold: 38 65% 60%;
+    --gold-foreground: 222 55% 14%;
+    --border: 222 30% 22%;
+    --input: 222 30% 22%;
+    --ring: 38 65% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply container mx-auto px-5 sm:px-8 lg:px-12;
+  }
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent;
+  }
+  .paper-texture {
+    background-image:
+      radial-gradient(circle at 1px 1px, hsl(25 30% 40% / 0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+}
